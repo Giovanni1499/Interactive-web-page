@@ -36,7 +36,13 @@ h2{line-height:1.2;letter-spacing:-.02em}
 .comments{border-top:1px solid var(--rule);margin-top:2.5rem}
 .comments label{display:block;margin:.8rem 0 .2rem}
 input,textarea{width:100%;padding:.6rem;border:1px solid var(--rule);border-radius:10px;background:var(--bg)}
-.send{margin-top:.8rem;padding:.5rem 1.2rem;border-radius:99px;background:var(--acc);color:var(--bg);opacity:.55;cursor:default}
+.send{margin-top:.8rem;padding:.5rem 1.2rem;border-radius:99px;background:var(--acc);color:var(--bg);cursor:pointer}
+.c{margin-top:1rem}
+.c p{margin:.2rem 0}
+.msg{white-space:pre-wrap;overflow-wrap:anywhere}
+.kids{margin-left:.4rem;padding-left:.9rem;border-left:2px solid var(--rule)}
+.reply{color:var(--acc);text-decoration:underline}
+.comments label{margin-top:.6rem}
 .note{color:var(--soft);font-size:.9rem}
 #lang{position:relative}
 #lang summary{list-style:none;cursor:pointer;padding:.25rem .9rem;border:1px solid var(--rule);border-radius:99px}
@@ -92,14 +98,32 @@ function render(){
   if(n){
     const t=n[COL[lang]];
     out=`<article class="narrow" style="--c:${SEC[sec][1]}"><p><a href="#${sec}">← ${u.back} ${label(sec)}</a></p><div class="art"></div><h2>${t[0]}</h2><p class="note">${u.fake}</p><p><strong>${t[1]}</strong></p>${t[2].split('\n\n').map(p=>`<p>${p}</p>`).join('')}
-<section class="comments"><h3>${u.comments}</h3><p class="note">${u.none}</p><label for="cn">${u.name}</label><input id="cn"><label for="ct">${u.text}</label><textarea id="ct" rows="4"></textarea><button class="send" type="button" disabled>${u.send}</button><p class="note">${u.soon}</p></section></article>`;
+<section class="comments" id="comments"></section></article>`;
   }else if(sec){
     out='<div class="grid">'+NEWS.map((x,i)=>{if(x[0]!==sec)return'';const t=x[COL[lang]];return`<a class="card" style="--c:${SEC[sec][1]}" href="#story-${i}"><div class="art"></div><h2>${t[0]}</h2><p>${t[1]}</p><p class="note">${u.fake}</p></a>`}).join('')+'</div>';
   }else if(cur==='about'){
     out=`<section class="narrow"><h2>${u.about}</h2><p>${u.aboutText}</p></section>`;
   }else out=`<div class="narrow intro">${INTRO[lang]}</div>`;
   $('main').innerHTML=out;
+  if(n){replyTo=null;drawComments(+m[1])}
 }
+// Versione di prova: i commenti restano in memoria. parent = commento a cui si risponde.
+const CTX={en:['Reply','Cancel','Demo: comments are lost when you reload the page.','Fill in name and comment.'],it:['Rispondi','Annulla','Prova: i commenti si perdono ricaricando la pagina.','Scrivi nome e commento.'],es:['Responder','Cancelar','Prueba: los comentarios se pierden al recargar la página.','Escribe nombre y comentario.'],fr:['Répondre','Annuler','Démo : les commentaires disparaissent au rechargement.','Saisissez un nom et un commentaire.']};
+const comments=[];let replyTo=null,story=0,nextId=1;
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const form=()=>{const u=UI[lang];return`<form><label>${u.name}<input name="who" maxlength="40"></label><label>${u.text}<textarea name="msg" rows="3" maxlength="1000"></textarea></label><button class="send">${u.send}</button> <span class="note" aria-live="polite"></span></form>`};
+function thread(parent,depth){
+  const list=comments.filter(c=>c.story===story&&c.parent===parent).sort((a,b)=>parent===null?b.id-a.id:a.id-b.id);
+  return list.map(c=>`<div class="c"><p><strong>${esc(c.who)}</strong> <span class="note">${c.date.toLocaleString(LOC[lang],{dateStyle:'short',timeStyle:'short'})}</span></p><p class="msg">${esc(c.msg)}</p><button type="button" class="reply" data-id="${c.id}">${CTX[lang][replyTo===c.id?1:0]}</button>${replyTo===c.id?form():''}<div class="${depth<3?'kids':''}">${thread(c.id,depth+1)}</div></div>`).join('');
+}
+function drawComments(i){
+  story=i;const u=UI[lang],count=comments.filter(c=>c.story===i).length;
+  $('comments').innerHTML=`<h3>${u.comments} (${count})</h3><p class="note">${CTX[lang][2]}</p>${replyTo===null?form():''}${thread(null,0)||`<p class="note">${u.none}</p>`}`;
+}
+$('main').addEventListener('click',e=>{const b=e.target.closest('.reply');if(!b)return;const id=+b.dataset.id;replyTo=replyTo===id?null:id;drawComments(story)});
+$('main').addEventListener('submit',e=>{e.preventDefault();const f=e.target,who=f.elements.who.value.trim(),msg=f.elements.msg.value.trim();
+  if(!who||!msg){f.querySelector('span').textContent=CTX[lang][3];return}
+  comments.push({id:nextId++,story,parent:replyTo,who,msg,date:new Date()});replyTo=null;drawComments(story)});
 const menu=$('lang');
 menu.querySelector('div').onclick=e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;$('cur').innerHTML=b.innerHTML;menu.open=false;render()};
 document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false});
