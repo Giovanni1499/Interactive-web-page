@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Project Gazette</title>
+<meta name="claude:search" content="A newspaper-style sports website with sections for football, MotoGP, Formula 1, basketball and other topics, an About panel and an English or Italian switch. The articles are sample text to replace.">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,800;1,6..72,400&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef0ec;--ink:#17191c;--soft:#50555b;--rule:#8c9196;--acc:#17427a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#181a1d;--ink:#e8e9e4;--soft:#b0b4b8;--rule:#60656b;--acc:#93bdf5}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#181a1d;--ink:#e8e9e4;--soft:#b0b4b8;--rule:#60656b;--acc:#93bdf5}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.55 Newsreader,Georgia,serif}
+.page{max-width:70rem;margin:auto;padding:1rem}
+header{text-align:center}
+h1{font:700 clamp(2.2rem,8vw,5rem)/1.05 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.04em;margin:.6rem 0}
+.date{margin:0 0 .6rem;color:var(--soft);font-style:italic}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:1.5rem;border-top:3px double var(--ink);border-bottom:1px solid var(--ink);padding:.4rem}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button[aria-pressed="true"]{color:var(--acc);text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+main{display:grid;grid-template-columns:2fr 1fr 1fr;margin-top:1.5rem}
+article{padding:0 1.2rem 1.5rem;border-left:1px solid var(--rule)}
+article:first-child{border-left:0;padding-left:0;grid-row:span 2}
+h2{font-size:1.45rem;line-height:1.15;margin:0 0 .5rem}
+article:first-child h2{font-size:clamp(2rem,4.5vw,3.3rem)}
+article p{margin:.4rem 0}
+.sum{color:var(--soft);font-style:italic}
+article:first-child .more{columns:2;column-gap:1.5rem}
+article:first-child .more p:first-child::first-letter{float:left;font-size:3.4rem;line-height:.9;padding:.2rem .4rem 0 0}
+.more{display:none}
+.open .more,article:first-child .more{display:block}
+.toggle{color:var(--acc);text-decoration:underline}
+[hidden]{display:none!important}
+main.filtered{grid-template-columns:1fr;max-width:40rem;margin-inline:auto}
+main.filtered article{border:0;padding:0 0 2rem;grid-row:auto}
+footer{border-top:3px double var(--ink);padding-top:.6rem;color:var(--soft);text-align:center}
+@media(max-width:46rem){main{grid-template-columns:1fr}article,article:first-child{border:0;border-bottom:1px solid var(--rule);padding:0 0 1.2rem;margin-bottom:1.2rem;grid-row:auto}article:first-child .more{columns:1}}
+.ticker{display:flex;gap:1rem;align-items:center;border-bottom:1px solid var(--ink);padding:.35rem 0;white-space:nowrap}
+.ticker b{color:var(--acc)}
+.track{flex:1;overflow:hidden}
+.track span{display:inline-block;padding-left:100%;animation:scroll 28s linear infinite}
+.ticker:hover span{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-100%)}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+article{animation:rise .6s ease both}
+article:nth-child(2){animation-delay:.1s}article:nth-child(3){animation-delay:.2s}article:nth-child(4){animation-delay:.3s}article:nth-child(5){animation-delay:.4s}
+h2{transition:color .25s,transform .25s}
+article:hover h2{color:var(--acc);transform:translateX(5px)}
+.open .more{animation:rise .4s ease}
+nav button{transition:transform .2s,color .2s}
+nav button:hover{color:var(--acc);transform:translateY(-2px)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.track span{padding:0}.ticker{white-space:normal}}
+h2,nav,.ticker,.toggle{font-family:'Space Grotesk',system-ui,sans-serif}
+h2{letter-spacing:-.02em}
+nav{border:0;gap:.5rem}
+nav button{padding:.3rem 1rem;border:1px solid var(--rule);border-radius:99px}
+nav button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--bg);text-decoration:none}
+nav button[aria-pressed="true"]:hover{color:var(--bg)}
+.ticker{border:0;border-radius:12px;padding:.5rem 1rem;background:color-mix(in srgb,var(--acc) 12%,transparent)}
+main,main.filtered{gap:1rem}
+main article,main article:first-child,main.filtered article{border:1px solid color-mix(in srgb,var(--rule) 45%,transparent);border-radius:16px;padding:1.4rem;margin:0;background:color-mix(in srgb,var(--ink) 4%,transparent);transition:border-color .25s,box-shadow .25s}
+main article:hover{border-color:var(--acc)!important;box-shadow:0 10px 28px #0002}
+main:not(.filtered) article:first-child{border-top:6px solid var(--acc)}
+footer{border-top:1px solid var(--rule);margin-top:1.5rem}
+body{background:radial-gradient(60rem 40rem at 0 0,#ff4f8b40,transparent),radial-gradient(60rem 40rem at 100% 10%,#7b5cff40,transparent),radial-gradient(60rem 40rem at 50% 100%,#00c2a840,transparent),var(--bg);min-height:100vh}
+h1{background:linear-gradient(90deg,#e0246f,#7048e8,#0b8fbd,#e0246f);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hue 10s linear infinite}
+@keyframes hue{to{background-position:150% 0}}
+.ticker,.ticker b{color:#fff}
+.ticker{background:linear-gradient(90deg,#b81d5b,#5b35c9,#08698c)}
+main article[data-s="football"]{--c:#12875a}
+main article[data-s="motogp"]{--c:#d9480f}
+main article[data-s="f1"]{--c:#d6213c}
+main article[data-s="basketball"]{--c:#b86e00}
+main article[data-s="other"]{--c:#4c6ef5}
+main article,main article:first-child,main.filtered article{border-color:var(--c);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 22%,var(--bg)),var(--bg) 75%)}
+main article::before{content:"";display:block;height:6rem;margin-bottom:1rem;border-radius:10px;background:repeating-linear-gradient(0deg,#ffffff30 0 1px,transparent 1px 24px),repeating-linear-gradient(90deg,#ffffff30 0 1px,transparent 1px 24px),linear-gradient(135deg,var(--c),#7048e8 60%,#ff8a5b)}
+main article:first-child::before{height:14rem}
+main article:hover{border-color:var(--c)!important;box-shadow:0 12px 32px color-mix(in srgb,var(--c) 40%,transparent)}
+main article:hover h2{color:var(--ink)}
+main:not(.filtered) article:first-child{border-top-color:var(--c)}
+body,h1,h2,nav,.ticker,.toggle{font-family:Inter,system-ui,sans-serif}
+body{font-size:1rem}
+#about{max-width:40rem;margin:1.5rem auto 0;text-align:center}
+#lang{display:inline-block;position:relative;text-align:left}
+#lang summary{list-style:none;cursor:pointer;padding:.25rem .9rem;border:1px solid var(--rule);border-radius:99px}
+#lang summary::-webkit-details-marker{display:none}
+#lang div{position:absolute;right:0;top:calc(100% + .3rem);z-index:20;display:grid;min-width:9rem;background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:.3rem}
+#lang div button{text-align:left;padding:.35rem .6rem;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+<div style="text-align:right"><button id="aboutBtn" aria-expanded="false" aria-controls="about" style="margin-right:1rem">About</button><details id="lang"><summary><span id="cur"><svg width="21" height="14" viewBox="0 0 60 40" aria-hidden="true" style="vertical-align:-2px;margin-right:.4rem"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="M0 0l60 40M60 0L0 40"/><path stroke="#c8102e" stroke-width="3" d="M0 0l60 40M60 0L0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="8" d="M30 0v40M0 20h60"/></svg><span lang="en">English</span></span> ▾</summary><div><button data-l="en"><svg width="21" height="14" viewBox="0 0 60 40" aria-hidden="true" style="vertical-align:-2px;margin-right:.4rem"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="M0 0l60 40M60 0L0 40"/><path stroke="#c8102e" stroke-width="3" d="M0 0l60 40M60 0L0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="8" d="M30 0v40M0 20h60"/></svg><span lang="en">English</span></button><button data-l="it"><svg width="21" height="14" viewBox="0 0 3 2" aria-hidden="true" style="vertical-align:-2px;margin-right:.4rem"><path fill="#009246" d="M0 0h1v2H0z"/><path fill="#fff" d="M1 0h1v2H1z"/><path fill="#ce2b37" d="M2 0h1v2H2z"/></svg><span lang="it">Italiano</span><button data-l="esp"><svg width="21" height="14" viewBox="0 0 3 2" aria-hidden="true" style="vertical-align:-2px;margin-right:.4rem"><path fill="#aa151b" d="M0 0h3v2H0z"/><path fill="#f1bf00" d="M0 .5h3v1H0z"/></svg><span lang="esp">Espanol</span></button><button data-l="fr"><svg width="21" height="14" viewBox="0 0 3 2" aria-hidden="true" style="vertical-align:-2px;margin-right:.4rem"><path fill="#000091" d="M0 0h1v2H0z"/><path fill="#fff" d="M1 0h1v2H1z"/><path fill="#ce2b37" d="M2 0h1v2H2z"/></svg><span lang="fr">Francais</span></button></div></details></div><h1>The Project Gazette</h1>
+<p class="date" id="date"></p>
+<nav aria-label="Sections">
+<button data-s="" aria-pressed="true">Front page</button>
+<button data-s="football" aria-pressed="false">Football</button>
+<button data-s="motogp" aria-pressed="false">MotoGP</button>
+<button data-s="f1" aria-pressed="false">Formula 1</button>
+<button data-s="basketball" aria-pressed="false">Basketball</button>
+<button data-s="other" aria-pressed="false">Other</button>
+</nav>
+<div class="ticker"><b>Latest</b><div class="track"><span>Football: the match of the week • MotoGP: notes from the track • Formula 1: behind the pit wall • Basketball: the final quarter • Other: stories beyond the field</span></div></div>
+</header>
+<section id="about" hidden><h2>About</h2><p>An independent page about football, MotoGP, Formula 1, basketball and other passions. The articles are sample text for now.</p></section>
+<main>
+<article data-s="football">
+<h2>Football: the match of the week</h2>
+<p class="sum">Line-ups, turning points and final thoughts.</p>
+<div class="more"><p>Sample text: tell the story of the game, who made the difference and what comes next.</p></div>
+</article>
+<article data-s="motogp">
+<h2>MotoGP: notes from the track</h2>
+<p class="sum">Overtakes, tyre choices and the battle for the podium.</p>
+<div class="more"><p>Sample text: describe the race, the key corners and the riders to watch.</p></div>
+<button class="toggle" aria-expanded="false">Read more</button>
+</article>
+<article data-s="f1">
+<h2>Formula 1: behind the pit wall</h2>
+<p class="sum">Strategy can matter as much as speed.</p>
+<div class="more"><p>Sample text: analyse qualifying, pit stops and the decisions that shaped the race.</p></div>
+<button class="toggle" aria-expanded="false">Read more</button>
+</article>
+<article data-s="basketball">
+<h2>Basketball: the final quarter</h2>
+<p class="sum">Where close games are won and lost.</p>
+<div class="more"><p>Sample text: recall the decisive plays and the standout performances.</p></div>
+<button class="toggle" aria-expanded="false">Read more</button>
+</article>
+<article data-s="other">
+<h2>Other: stories beyond the field</h2>
+<p class="sum">Personal projects and everything else.</p>
+<div class="more"><p>Sample text: a space for the topics that do not fit elsewhere.</p></div>
+<button class="toggle" aria-expanded="false">Read more</button>
+</article>
+</main>
+<footer>The Project Gazette, trial edition</footer>
+</div>
+<script>
+document.getElementById('date').textContent=new Date().toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const main=document.querySelector('main');
+document.querySelector('nav').onclick=e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  main.classList.toggle('filtered',!!b.dataset.s);
+  main.querySelectorAll('article').forEach(a=>a.hidden=!!b.dataset.s&&a.dataset.s!==b.dataset.s);
+};
+main.onclick=e=>{
+  const b=e.target.closest('.toggle'); if(!b)return;
+  const o=b.parentElement.classList.toggle('open');
+  b.setAttribute('aria-expanded',o); b.textContent=label(o);
+};
+const els=[...document.querySelectorAll('#aboutBtn,h1,nav button,.ticker b,.ticker span,#about h2,#about p,article h2,.sum,.more,footer')];
+const en=els.map(x=>x.innerHTML);
+const it=["Chi siamo", "La Gazzetta dei Progetti", "Prima pagina", "Calcio", "MotoGP", "Formula 1", "Basket", "Altro", "Ultime", "Calcio: la partita della settimana • MotoGP: appunti dalla pista • Formula 1: dietro il muretto dei box • Basket: l’ultimo quarto • Altro: storie fuori dal campo", "Chi siamo", "Una pagina indipendente su calcio, MotoGP, Formula 1, basket e altre passioni. Per ora gli articoli sono testi di esempio.", "Calcio: la partita della settimana", "Formazioni, momenti decisivi e considerazioni finali.", "<p>Testo di esempio: racconta la partita, chi ha fatto la differenza e cosa succederà ora.</p>", "MotoGP: appunti dalla pista", "Sorpassi, scelta delle gomme e lotta per il podio.", "<p>Testo di esempio: descrivi la gara, le curve decisive e i piloti da seguire.</p>", "Formula 1: dietro il muretto dei box", "La strategia può contare quanto la velocità.", "<p>Testo di esempio: analizza qualifiche, soste e decisioni che hanno segnato la gara.</p>", "Basket: l’ultimo quarto", "Dove si vincono e si perdono le partite tirate.", "<p>Testo di esempio: ripercorri le azioni decisive e le prestazioni migliori.</p>", "Altro: storie fuori dal campo", "Progetti personali e tutto il resto.", "<p>Testo di esempio: uno spazio per gli argomenti che non rientrano altrove.</p>", "La Gazzetta dei Progetti, edizione di prova"];
+let lang='en';
+function label(o){return lang==='it'?(o?'Chiudi':'Leggi tutto'):(o?'Close':'Read more')}
+const menu=document.getElementById('lang');
+menu.querySelector('div').onclick=e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  lang=b.dataset.l; menu.open=false;
+  document.getElementById('cur').innerHTML=b.innerHTML;
+  els.forEach((x,i)=>x.innerHTML=(lang==='it'?it:en)[i]);
+  main.querySelectorAll('.toggle').forEach(b=>b.textContent=label(b.parentElement.classList.contains('open')));
+  
+  document.documentElement.lang=lang;
+  document.title=(lang==='it'?it:en)[0];
+  document.getElementById('date').textContent=new Date().toLocaleDateString(lang==='it'?'it-IT':'en-AU',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+};
+document.getElementById('aboutBtn').onclick=e=>{const a=document.getElementById('about');a.hidden=!a.hidden;e.currentTarget.setAttribute('aria-expanded',!a.hidden)};
+document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu.open=false});
+</script>
+</body>
+</html>
