@@ -1,0 +1,210 @@
+{
+ "INTRO": {
+  "en": "Welcome to this website! Here you will find a variety of sports news and discussions! Feel free to explore the sections, read the stories, and share your thoughts in the comments. Enjoy your visit!",
+  "it": "Ti diamo il benvenuto su questo sito! Qui troverai notizie sportive e discussioni su vari argomenti, dal calcio alla MotoGP, alla Formula 1, al basket e non solo. Esplora le sezioni, leggi gli articoli e condividi le tue opinioni nei commenti. Buona visita!",
+  "es": "¡Te damos la bienvenida a este sitio web! Aquí encontrarás noticias deportivas y debates sobre diversos temas, desde fútbol hasta MotoGP, Fórmula 1, baloncesto y mucho más. Explora las secciones, lee los artículos y comparte tu opinión en los comentarios. ¡Disfruta de la visita!",
+  "fr": "Bienvenue sur ce site ! Vous y trouverez des actualités sportives et des discussions sur divers sujets, du football au MotoGP, à la Formule 1, au basket et bien plus encore. Explorez les rubriques, lisez les articles et partagez votre avis dans les commentaires. Bonne visite !"
+ },
+ "UI": {
+  "en": {
+   "foot": "Football",
+   "title": "Let's discuss!",
+   "about": "About",
+   "aboutText": "This website was born at the end of 2026 from a personal interest in sports and other passions. <br>The idea is to encourage discussion and exchange of opinions on various topics, from football to MotoGP, Formula 1, basketball and more. The content is independent and not affiliated with any organization or media outlet.",
+   "other": "Other",
+   "basket": "Basketball",
+   "back": "Back to",
+   "article": "Made-up sample story",
+   "comments": "Comments",
+   "none": "No comments yet.",
+   "name": "Name",
+   "text": "Your comment",
+   "send": "Post comment",
+   "soon": "Comments are not active yet."
+  },
+  "it": {
+   "foot": "Calcio",
+   "title": "Discutiamo!",
+   "about": "Chi siamo",
+   "aboutText": "Questo sito è nato alla fine del 2026 da un interesse personale per lo sport e altre passioni. <br>L’idea è favorire la discussione e lo scambio di opinioni su vari argomenti, dal calcio alla MotoGP, alla Formula 1, al basket e non solo. I contenuti sono indipendenti e non sono affiliati ad alcuna organizzazione o testata giornalistica.",
+   "other": "Altro",
+   "basket": "Basket",
+   "back": "Torna a",
+   "article": "Notizia di esempio inventata",
+   "comments": "Commenti",
+   "none": "Ancora nessun commento.",
+   "name": "Nome",
+   "text": "Il tuo commento",
+   "send": "Pubblica",
+   "soon": "I commenti non sono ancora attivi."
+  },
+  "es": {
+   "foot": "Fútbol",
+   "title": "Discutimos!",
+   "about": "Quiénes somos",
+   "aboutText": "Este sitio web nació a finales de 2026 a partir de un interés personal por el deporte y otras pasiones. <br>La idea es fomentar el debate y el intercambio de opiniones sobre diversos temas, desde el fútbol hasta MotoGP, Fórmula 1, baloncesto y mucho más. El contenido es independiente y no está afiliado a ninguna organización ni medio de comunicación.",
+   "other": "Otros",
+   "basket": "Baloncesto",
+   "back": "Volver a",
+   "article": "Noticia de ejemplo inventada",
+   "comments": "Comentarios",
+   "none": "Todavía no hay comentarios.",
+   "name": "Nombre",
+   "text": "Tu comentario",
+   "send": "Publicar",
+   "soon": "Los comentarios aún no están activos."
+  },
+  "fr": {
+   "foot": "Football",
+   "title": "Discutons!",
+   "about": "À propos",
+   "aboutText": "Ce site web est né à la fin de 2026 d’un intérêt personnel pour le sport et d’autres passions. <br>L’idée est d’encourager le débat et l’échange d’opinions sur divers sujets, du football au MotoGP, à la Formule 1, au basket et bien plus encore. Le contenu est indépendant et n’est affilié à aucune organisation ni aucun média.",
+   "other": "Autres",
+   "basket": "Basket",
+   "back": "Retour à",
+   "article": "Article d’exemple inventé",
+   "comments": "Commentaires",
+   "none": "Aucun commentaire pour le moment.",
+   "name": "Nom",
+   "text": "Votre commentaire",
+   "send": "Publier",
+   "soon": "Les commentaires ne sont pas encore actifs."
+  }
+ },
+ "SEC": {
+  "football": [
+   "Football",
+   "#12875a"
+  ],
+  "motogp": [
+   "MotoGP",
+   "#d9480f"
+  ],
+  "f1": [
+   "Formula 1",
+   "#d6213c"
+  ],
+  "basketball": [
+   "Basketball",
+   "#b86e00"
+  ],
+  "other": [
+   "Other",
+   "#4c6ef5"
+  ]
+ },
+ "ICON": {
+  "football": "⚽",
+  "motogp": "🏍️",
+  "f1": "🏎️",
+  "basketball": "🏀",
+  "other": "✨"
+ },
+ "HIDDEN": [
+  "basketball",
+  "other"
+ ],
+ "LATEST": {
+  "en": "Latest",
+  "it": "Ultime",
+  "es": "Última hora",
+  "fr": "En direct"
+ },
+ "MORE": {
+  "en": [
+   "To read",
+   "Next story"
+  ],
+  "it": [
+   "Da leggere",
+   "Prossima notizia"
+  ],
+  "es": [
+   "Por leer",
+   "Siguiente noticia"
+  ],
+  "fr": [
+   "À lire",
+   "Article suivant"
+  ]
+ },
+ "CTX": {
+  "en": [
+   "Reply",
+   "Cancel",
+   "Demo: comments are lost when you reload the page.",
+   "Fill in name and comment."
+  ],
+  "it": [
+   "Rispondi",
+   "Annulla",
+   "Prova: i commenti si perdono ricaricando la pagina.",
+   "Scrivi nome e commento."
+  ],
+  "es": [
+   "Responder",
+   "Cancelar",
+   "Prueba: los comentarios se pierden al recargar la página.",
+   "Escribe nombre y comentario."
+  ],
+  "fr": [
+   "Répondre",
+   "Annuler",
+   "Démo : les commentaires disparaissent au rechargement.",
+   "Saisissez un nom et un commentaire."
+  ]
+ },
+ "LOC": {
+  "en": "en-AU",
+  "it": "it-IT",
+  "es": "es-ES",
+  "fr": "fr-FR"
+ },
+ "NEWS": [
+  [
+   "football",
+   [
+    "Messi vs Ronaldo: Who's the best?"
+   ],
+   [
+    "Messi vs Ronaldo: Chi è il migliore?"
+   ],
+   [
+    "Messi contra Ronaldo: ¿Quién es el mejor?"
+   ],
+   [
+    "Messi contre Ronaldo : qui est le meilleur ?"
+   ]
+  ],
+  [
+   "motogp",
+   [
+    "VR46 vs MM93"
+   ],
+   [
+    "VR46 contro MM93"
+   ],
+   [
+    "VR46 contra MM93"
+   ],
+   [
+    "VR46 contre MM93"
+   ]
+  ],
+  [
+   "f1",
+   [
+    "2018: Vettel vs Hamilton"
+   ],
+   [
+    "2018: Vettel contro Hamilton"
+   ],
+   [
+    "2018: Vettel contra Hamilton"
+   ],
+   [
+    "2018 : Vettel contre Hamilton"
+   ]
+  ]
+ ]
+}

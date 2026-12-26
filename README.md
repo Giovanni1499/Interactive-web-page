@@ -12,9 +12,7 @@
 
 ## Getting Started
 
-The whole site is a single HTML file: no installation or build step is needed.
-
-1. Download or clone this repository.
-2. Open `index.html` in a web browser.
-
-An internet connection is only needed to load the font from Google Fonts.
+1. Open `public/index.html` in a web browser.
+2. To change content, edit `data.json`, then run `python3 build.py` to rebuild `public/`.
+3. Before going online, set `BASE` in `build.py` to your domain and set `NOINDEX = False` once the sample stories are replaced.
+4. Publish the `public/` folder (for example with Cloudflare Pages).
