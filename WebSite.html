@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Project Gazette</title>
-<meta name="claude:search" content="A newspaper-style sports website with an intro front page and sections for football, MotoGP, Formula 1, basketball and other topics. Each made-up sample story opens in a reading view with a comment area layout. English, Italian, Spanish and French.">
+<meta name="claude:search" content="A newspaper-style sports website with an introduction and sections for football, MotoGP, Formula 1, basketball and other topics. Each made-up sample story opens in a reading view with a comment area layout. English, Italian, Spanish and French.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#f2f3f7;--ink:#17191c;--soft:#50555b;--rule:#8c919680;--acc:#5b35c9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -18,7 +18,7 @@ a{color:inherit;text-decoration:none}
 button,input,textarea{font:inherit;color:inherit}
 button{background:none;border:0;cursor:pointer;padding:0}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-.top{display:flex;justify-content:flex-end;gap:1rem;align-items:center}
+.top{display:flex;justify-content:space-between;gap:1rem;align-items:center}
 h1{text-align:center;font-size:clamp(2.2rem,8vw,4.6rem);line-height:1.1;letter-spacing:-.04em;margin:.6rem 0;background:linear-gradient(90deg,#e0246f,#7048e8,#0b8fbd);-webkit-background-clip:text;background-clip:text;color:transparent}
 .date{text-align:center;color:var(--soft);margin:0 0 .8rem}
 nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}
@@ -66,10 +66,10 @@ input,textarea{width:100%;padding:.6rem;border:1px solid var(--rule);border-radi
 // SCRIVI QUI LA TUA INTRODUZIONE (una per lingua)
 const INTRO={en:'Your introduction goes here.',it:'Qui andrà la tua introduzione.',es:'Aquí irá tu introducción.',fr:'Votre introduction sera ici.'};
 const UI={
-en:{foot:'Football',title:'The Project Gazette',home:'Front page',about:'About',aboutText:'An independent page about sport and other passions.',other:'Other',basket:'Basketball',back:'Back to',fake:'Made-up sample story',comments:'Comments',none:'No comments yet.',name:'Name',text:'Your comment',send:'Post comment',soon:'Comments are not active yet.'},
-it:{foot:'Calcio',title:'La Gazzetta dei Progetti',home:'Prima pagina',about:'Chi siamo',aboutText:'Una pagina indipendente sullo sport e altre passioni.',other:'Altro',basket:'Basket',back:'Torna a',fake:'Notizia di esempio inventata',comments:'Commenti',none:'Ancora nessun commento.',name:'Nome',text:'Il tuo commento',send:'Pubblica',soon:'I commenti non sono ancora attivi.'},
-es:{"foot": "Fútbol", "title": "La Gaceta de los Proyectos", "home": "Portada", "about": "Quiénes somos", "aboutText": "Una página independiente sobre deporte y otras pasiones.", "other": "Otros", "basket": "Baloncesto", "back": "Volver a", "fake": "Noticia de ejemplo inventada", "comments": "Comentarios", "none": "Todavía no hay comentarios.", "name": "Nombre", "text": "Tu comentario", "send": "Publicar", "soon": "Los comentarios aún no están activos."},
-fr:{"foot": "Football", "title": "La Gazette des Projets", "home": "À la une", "about": "À propos", "aboutText": "Une page indépendante sur le sport et d’autres passions.", "other": "Autres", "basket": "Basket", "back": "Retour à", "fake": "Article d’exemple inventé", "comments": "Commentaires", "none": "Aucun commentaire pour le moment.", "name": "Nom", "text": "Votre commentaire", "send": "Publier", "soon": "Les commentaires ne sont pas encore actifs."}};
+en:{foot:'Football',title:'The Project Gazette',/*home:'Front page',*/about:'About',aboutText:'An independent page about sport and other passions.',other:'Other',basket:'Basketball',back:'Back to',fake:'Made-up sample story',comments:'Comments',none:'No comments yet.',name:'Name',text:'Your comment',send:'Post comment',soon:'Comments are not active yet.'},
+it:{foot:'Calcio',title:'La Gazzetta dei Progetti',/*home:'Prima pagina',*/about:'Chi siamo',aboutText:'Una pagina indipendente sullo sport e altre passioni.',other:'Altro',basket:'Basket',back:'Torna a',fake:'Notizia di esempio inventata',comments:'Commenti',none:'Ancora nessun commento.',name:'Nome',text:'Il tuo commento',send:'Pubblica',soon:'I commenti non sono ancora attivi.'},
+es:{"foot": "Fútbol", "title": "La Gaceta de los Proyectos", /* "home": "Portada", */ "about": "Quiénes somos", "aboutText": "Una página independiente sobre deporte y otras pasiones.", "other": "Otros", "basket": "Baloncesto", "back": "Volver a", "fake": "Noticia de ejemplo inventada", "comments": "Comentarios", "none": "Todavía no hay comentarios.", "name": "Nombre", "text": "Tu comentario", "send": "Publicar", "soon": "Los comentarios aún no están activos."},
+fr:{"foot": "Football", "title": "La Gazette des Projets", /* "home": "À la une", */ "about": "À propos", "aboutText": "Une page indépendante sur le sport et d’autres passions.", "other": "Autres", "basket": "Basket", "back": "Retour à", "fake": "Article d’exemple inventé", "comments": "Commentaires", "none": "Aucun commentaire pour le moment.", "name": "Nom", "text": "Votre commentaire", "send": "Publier", "soon": "Les commentaires ne sont pas encore actifs."}};
 const SEC={football:['Football','#12875a'],motogp:['MotoGP','#d9480f'],f1:['Formula 1','#d6213c'],basketball:['Basketball','#b86e00'],other:['Other','#4c6ef5']};
 // section, [title, summary, body] in English, then Italian
 const NEWS=[
@@ -93,7 +93,7 @@ function render(){
   document.documentElement.lang=lang;document.title=u.title;
   $('title').textContent=u.title;$('aboutLink').textContent=u.about;
   $('date').textContent=new Date().toLocaleDateString(LOC[lang],{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  $('nav').innerHTML=['home',...Object.keys(SEC)].map(k=>`<a href="#${k}"${k===cur?' aria-current="page"':''}>${k==='home'?u.home:label(k)}</a>`).join('');
+  $('nav').innerHTML=Object.keys(SEC).map(k=>`<a href="#${k}"${k===cur?' aria-current="page"':''}>${label(k)}</a>`).join('');
   let out;
   if(n){
     const t=n[COL[lang]];
