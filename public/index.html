@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Project Gazette</title>
+<meta name="claude:search" content="A newspaper-style sports website with an introduction and sections for football, MotoGP, Formula 1, basketball and other topics. Each made-up sample story opens in a reading view with a comment area layout. English, Italian, Spanish and French.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f2f3f7;--ink:#17191c;--soft:#50555b;--rule:#8c919680;--acc:#5b35c9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#181a1d;--ink:#e8e9e4;--soft:#b0b4b8;--acc:#a995ff}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#181a1d;--ink:#e8e9e4;--soft:#b0b4b8;--acc:#a995ff}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;font:1rem/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:radial-gradient(60rem 40rem at 0 0,#ff4f8b30,transparent),radial-gradient(60rem 40rem at 100% 10%,#7b5cff30,transparent),var(--bg)}
+.page{max-width:66rem;margin:auto;padding:1rem}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.top{display:flex;justify-content:space-between;gap:1rem;align-items:center}
+.top>a{padding:.25rem 1rem;border:1px solid var(--rule);border-radius:99px}
+h1{text-align:center;font-size:clamp(2.2rem,8vw,4.6rem);line-height:1.1;letter-spacing:-.04em;margin:.6rem 0;background:linear-gradient(90deg,#e0246f,#7048e8,#0b8fbd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.date{text-align:center;color:var(--soft);margin:0 0 .8rem}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}
+nav a{padding:.25rem 1rem;border:1px solid var(--rule);border-radius:99px}
+nav a[aria-current]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+main{margin:2rem 0;animation:rise .4s ease}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(20rem,100%),1fr))}
+.card{display:block;border:1px solid var(--c);border-radius:16px;padding:1.2rem;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 20%,var(--bg)),var(--bg) 75%);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 28px color-mix(in srgb,var(--c) 35%,transparent)}
+.art{height:8rem;border-radius:10px;background:repeating-linear-gradient(0deg,#ffffff30 0 1px,transparent 1px 24px),repeating-linear-gradient(90deg,#ffffff30 0 1px,transparent 1px 24px),linear-gradient(135deg,var(--c),#7048e8)}
+h2{line-height:1.2;letter-spacing:-.02em}
+.narrow{max-width:44rem;margin-inline:auto}
+.intro{border:1px dashed var(--rule);border-radius:16px;padding:2rem;font-size:1.15rem}
+.comments{border-top:1px solid var(--rule);margin-top:2.5rem}
+.comments label{display:block;margin:.8rem 0 .2rem}
+input,textarea{width:100%;padding:.6rem;border:1px solid var(--rule);border-radius:10px;background:var(--bg)}
+.send{margin-top:.8rem;padding:.5rem 1.2rem;border-radius:99px;background:var(--acc);color:var(--bg);cursor:pointer}
+.c{margin-top:1rem}
+.c p{margin:.2rem 0}
+.msg{white-space:pre-wrap;overflow-wrap:anywhere}
+.kids{margin-left:.4rem;padding-left:.9rem;border-left:2px solid var(--rule)}
+.reply{color:var(--acc);text-decoration:underline}
+.comments label{margin-top:.6rem}
+.note{color:var(--soft);font-size:.9rem}
+#lang{position:relative}
+#lang summary{list-style:none;cursor:pointer;padding:.25rem .9rem;border:1px solid var(--rule);border-radius:99px}
+#lang summary::-webkit-details-marker{display:none}
+#lang div{position:absolute;right:0;top:calc(100% + .3rem);z-index:20;display:grid;min-width:9rem;background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:.3rem}
+#lang div button{text-align:left;padding:.35rem .6rem;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.intro{position:relative;overflow:hidden;border:0;border-radius:24px;padding:clamp(3rem,10vw,7rem) 1.5rem;text-align:center;color:#fff;font-size:clamp(1.5rem,4vw,2.6rem);font-weight:700;line-height:1.25;max-width:none;background:linear-gradient(120deg,#3b1d8f,#a3154f,#07637f,#3b1d8f);background-size:300% 300%;animation:flow 14s ease infinite;box-shadow:0 20px 50px #5b35c955}
+.intro::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 60px,#ffffff12 60px 62px);pointer-events:none}
+@keyframes flow{50%{background-position:100% 50%}}
+.grid .card{animation:rise .5s ease both}.grid .card:nth-child(2){animation-delay:.12s}
+.new{display:inline-block;margin-top:.8rem;padding:0 .7rem;border-radius:99px;background:#b81d5b;color:#fff;font-size:.8rem;font-weight:700}
+.next{display:block;margin-top:2rem;padding:1rem 1.2rem;border-radius:14px;border:1px solid var(--c);font-weight:700}
+#bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:4px;width:0;background:linear-gradient(90deg,#e0246f,#7048e8,#0b8fbd);z-index:30}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+nav a{border:2px solid var(--c);font-weight:700;transition:transform .2s,box-shadow .2s}
+nav a:hover{transform:translateY(-3px);box-shadow:0 8px 20px color-mix(in srgb,var(--c) 45%,transparent)}
+nav a[aria-current]{background:color-mix(in srgb,var(--c) 28%,var(--bg));border-color:var(--c);color:var(--ink)}
+.art{display:grid;place-items:center;height:10rem;overflow:hidden}
+.art span{font-size:5rem;line-height:1;filter:drop-shadow(0 8px 12px #0006);transition:transform .4s}
+.card:hover .art span{transform:scale(1.25) rotate(-8deg)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.ticker{display:flex;gap:1rem;align-items:center;margin-top:1rem;padding:.5rem 1rem;border-radius:12px;color:#fff;background:linear-gradient(90deg,#b81d5b,#5b35c9,#08698c);white-space:nowrap}
+.track{flex:1;overflow:hidden}
+#ticker{display:flex;width:max-content;animation:slide 45s linear infinite}
+#ticker a{padding-right:2.5rem}
+#ticker a:hover{text-decoration:underline}
+.ticker:hover #ticker,.ticker:focus-within #ticker{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ticker{white-space:normal}#ticker{display:block;width:auto}#ticker a{display:inline-block}#ticker a[aria-hidden]{display:none}}
+</style>
+</head>
+<body>
+<div id="bar" aria-hidden="true"></div>
+<div class="page">
+<header>
+<div class="top"><a href="#about" id="aboutLink">About</a><details id="lang"><summary><span id="cur"><svg width="21" height="14" viewBox="0 0 60 40" aria-hidden="true" style="vertical-align:-2px;margin-right:.4rem"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="M0 0l60 40M60 0L0 40"/><path stroke="#c8102e" stroke-width="3" d="M0 0l60 40M60 0L0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="8" d="M30 0v40M0 20h60"/></svg><span lang="en">English</span></span> ▾</summary><div><button data-l="en"><svg width="21" height="14" viewBox="0 0 60 40" aria-hidden="true" style="vertical-align:-2px;margin-right:.4rem"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="M0 0l60 40M60 0L0 40"/><path stroke="#c8102e" stroke-width="3" d="M0 0l60 40M60 0L0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="8" d="M30 0v40M0 20h60"/></svg><span lang="en">English</span></button><button data-l="it"><svg width="21" height="14" viewBox="0 0 3 2" aria-hidden="true" style="vertical-align:-2px;margin-right:.4rem"><path fill="#009246" d="M0 0h1v2H0z"/><path fill="#fff" d="M1 0h1v2H1z"/><path fill="#ce2b37" d="M2 0h1v2H2z"/></svg><span lang="it">Italiano</span></button><button data-l="es"><svg width="21" height="14" viewBox="0 0 3 2" aria-hidden="true" style="vertical-align:-2px;margin-right:.4rem"><path fill="#aa151b" d="M0 0h3v2H0z"/><path fill="#f1bf00" d="M0 .5h3v1H0z"/></svg><span lang="es">Español</span></button><button data-l="fr"><svg width="21" height="14" viewBox="0 0 3 2" aria-hidden="true" style="vertical-align:-2px;margin-right:.4rem"><path fill="#002395" d="M0 0h1v2H0z"/><path fill="#fff" d="M1 0h1v2H1z"/><path fill="#ed2939" d="M2 0h1v2H2z"/></svg><span lang="fr">Français</span></button></div></details></div>
+<h1 id="title"></h1>
+<p class="date" id="date"></p>
+<nav id="nav"></nav>
+<div class="ticker"><b id="latest"></b><div class="track"><div id="ticker"></div></div></div>
+</header>
+<main id="main"></main>
+</div>
+<script>
+// SCRIVI QUI LA TUA INTRODUZIONE (una per lingua)
+const INTRO=
+{
+  en:'Welcome to this website! Here you will find a variety of sports news and discussions! Feel free to explore the sections, read the stories, and share your thoughts in the comments. Enjoy your visit!',
+  it:'Ti diamo il benvenuto su questo sito! Qui troverai notizie sportive e discussioni su vari argomenti, dal calcio alla MotoGP, alla Formula 1, al basket e non solo. Esplora le sezioni, leggi gli articoli e condividi le tue opinioni nei commenti. Buona visita!',
+  es:'¡Te damos la bienvenida a este sitio web! Aquí encontrarás noticias deportivas y debates sobre diversos temas, desde fútbol hasta MotoGP, Fórmula 1, baloncesto y mucho más. Explora las secciones, lee los artículos y comparte tu opinión en los comentarios. ¡Disfruta de la visita!',
+  fr:'Bienvenue sur ce site ! Vous y trouverez des actualités sportives et des discussions sur divers sujets, du football au MotoGP, à la Formule 1, au basket et bien plus encore. Explorez les rubriques, lisez les articles et partagez votre avis dans les commentaires. Bonne visite !'
+};
+const ABOUT=
+{
+  en:'This website was born at the end of 2026 from a personal interest in sports and other passions. <br>The idea is to encourage discussion and exchange of opinions on various topics, from football to MotoGP, Formula 1, basketball and more. The content is independent and not affiliated with any organization or media outlet.',
+  it:'Questo sito è nato alla fine del 2026 da un interesse personale per lo sport e altre passioni. <br>L’idea è favorire la discussione e lo scambio di opinioni su vari argomenti, dal calcio alla MotoGP, alla Formula 1, al basket e non solo. I contenuti sono indipendenti e non sono affiliati ad alcuna organizzazione o testata giornalistica.',
+  es:'Este sitio web nació a finales de 2026 a partir de un interés personal por el deporte y otras pasiones. <br>La idea es fomentar el debate y el intercambio de opiniones sobre diversos temas, desde el fútbol hasta MotoGP, Fórmula 1, baloncesto y mucho más. El contenido es independiente y no está afiliado a ninguna organización ni medio de comunicación.',
+  fr:'Ce site web est né à la fin de 2026 d’un intérêt personnel pour le sport et d’autres passions. <br>L’idée est d’encourager le débat et l’échange d’opinions sur divers sujets, du football au MotoGP, à la Formule 1, au basket et bien plus encore. Le contenu est indépendant et n’est affilié à aucune organisation ni aucun média.'
+};
+const UI={
+//en:{foot:'Football',title:'The Project Gazette',/*home:'Front page',*/about:'About',aboutText:'An independent page about sport and other passions.',other:'Other',basket:'Basketball',back:'Back to',fake:'Made-up sample story',comments:'Comments',none:'No comments yet.',name:'Name',text:'Your comment',send:'Post comment',soon:'Comments are not active yet.'},
+en:{foot:'Football',title:'Let discuss!',/*home:'Front page',*/about:'About',aboutText:ABOUT.en,other:'Other',basket:'Basketball',back:'Back to',fake:'Made-up sample story',comments:'Comments',none:'No comments yet.',name:'Name',text:'Your comment',send:'Post comment',soon:'Comments are not active yet.'},
+it:{foot:'Calcio',title:'Discutiamo!',/*home:'Prima pagina',*/about:'Chi siamo',aboutText:ABOUT.it,other:'Altro',basket:'Basket',back:'Torna a',fake:'Notizia di esempio inventata',comments:'Commenti',none:'Ancora nessun commento.',name:'Nome',text:'Il tuo commento',send:'Pubblica',soon:'I commenti non sono ancora attivi.'},
+es:{"foot": "Fútbol", "title": "Discutimos!", /* "home": "Portada", */ "about": "Quiénes somos", "aboutText": ABOUT.es, "other": "Otros", "basket": "Baloncesto", "back": "Volver a", "fake": "Noticia de ejemplo inventada", "comments": "Comentarios", "none": "Todavía no hay comentarios.", "name": "Nombre", "text": "Tu comentario", "send": "Publicar", "soon": "Los comentarios aún no están activos."},
+fr:{"foot": "Football", "title": "Discutons!", /* "home": "À la une", */ "about": "À propos", "aboutText": ABOUT.fr, "other": "Autres", "basket": "Basket", "back": "Retour à", "fake": "Article d’exemple inventé", "comments": "Commentaires", "none": "Aucun commentaire pour le moment.", "name": "Nom", "text": "Votre commentaire", "send": "Publier", "soon": "Les commentaires ne sont pas encore actifs."}};
+const SEC={football:['Football','#12875a'],motogp:['MotoGP','#d9480f'],f1:['Formula 1','#d6213c'],basketball:['Basketball','#b86e00'],other:['Other','#4c6ef5']};
+// Section followed by localized [title, summary, body] entries.
+const NEWS=[
+['football',['Messi vs Ronaldo: Who\'s the best?'],['Messi vs Ronaldo: Chi è il migliore?'],['Messi contra Ronaldo: ¿Quién es el mejor?'],['Messi contre Ronaldo : qui est le meilleur ?']],
+['motogp',['VR46 vs MM93'],['VR46 contro MM93'],['VR46 contra MM93'],['VR46 contre MM93']],
+['f1',['2018: Vettel vs Hamilton'],['2018: Vettel contro Hamilton'],['2018: Vettel contra Hamilton'],['2018 : Vettel contre Hamilton']]];
+//[[["El Northport gana en el último suspiro", "Un cabezazo en el descuento decide el derbi.", "El Northport remontó y venció 2–1 al Eastvale. El suplente Leo Marden marcó de cabeza tras un córner.\n\nEl entrenador elogió la paciencia del equipo."], ["Northport arrache la victoire sur le fil", "Une tête dans le temps additionnel décide le derby.", "Northport a renversé Eastvale 2–1. Le remplaçant Leo Marden a marqué de la tête sur corner.\n\nL’entraîneur a salué la patience de son équipe."]], [["El Eastvale da el brazalete a un joven de 21 años", "Sami Orlen es el nuevo capitán.", "El club destaca que el centrocampista ya da ejemplo en los entrenamientos.\n\nDebutará como capitán el próximo fin de semana."], ["Eastvale confie le brassard à un joueur de 21 ans", "Sami Orlen est le nouveau capitaine.", "Le club souligne que le milieu montre déjà l’exemple à l’entraînement.\n\nIl débutera comme capitaine le week-end prochain."]], [["Varela gana en la última curva", "Un adelantamiento valiente decide la carrera en Costa Brisa.", "Nico Varela superó a Tom Halden en la última curva. Se habían alternado cuatro veces en las vueltas finales.\n\nHalden calificó la maniobra de dura pero limpia."], ["Varela s’impose dans le dernier virage", "Un dépassement audacieux décide la course à Costa Brisa.", "Nico Varela a dépassé Tom Halden dans le dernier virage. Les deux pilotes avaient échangé leurs places quatre fois.\n\nHalden a jugé la manœuvre dure mais correcte."]], [["Halden manda en los test bajo la lluvia", "La nueva puesta a punto delantera promete.", "Tom Halden fue el más rápido sobre mojado. El equipo probó un tren delantero revisado, con más confianza en la frenada."], ["Halden en tête des essais sous la pluie", "Les nouveaux réglages avant sont prometteurs.", "Tom Halden a été le plus rapide sur piste mouillée. L’équipe a testé un train avant revu, plus rassurant au freinage."]], [["Una parada temprana da la victoria a Corvia", "La apuesta sale bien.", "Corvia Racing llamó pronto a boxes a Ana Ferrel, que superó a dos rivales y cuidó los neumáticos hasta la meta.\n\nLa decisión se tomó en segundos."], ["Un arrêt anticipé offre la victoire à Corvia", "Le pari est gagnant.", "Corvia Racing a rappelé tôt Ana Ferrel, qui a devancé deux rivaux puis ménagé ses pneus jusqu’à l’arrivée.\n\nLa décision a été prise en quelques secondes."]], [["Bellini Motors presenta un nuevo suelo", "La mejora llega antes de la próxima carrera.", "Bellini Motors estrenará un suelo rediseñado en busca de más agarre en las curvas lentas."], ["Bellini Motors dévoile un nouveau plancher", "L’évolution arrive avant la prochaine course.", "Bellini Motors utilisera un plancher redessiné pour gagner de l’adhérence dans les virages lents."]], [["Los Harbour Hawks ganan sobre la bocina", "Un triple culmina una remontada de 14 puntos.", "Jalen Price anotó de tres al final y dio a los Harbour Hawks el triunfo por 98–97 ante los Hill City Foxes."], ["Les Harbour Hawks gagnent au buzzer", "Un tir à trois points conclut une remontée de 14 points.", "Jalen Price a marqué à la dernière seconde : les Harbour Hawks battent les Hill City Foxes 98–97."]], [["Triple-doble de un novato de los Foxes", "Una gran noche en una temporada difícil.", "Omar Dele terminó con 14 puntos, 11 rebotes y 10 asistencias, el primer triple-doble de su carrera."], ["Triple-double pour un débutant des Foxes", "Une belle soirée dans une saison difficile.", "Omar Dele a terminé avec 14 points, 11 rebonds et 10 passes, le premier triple-double de sa carrière."]], [["Una carrera nocturna ilumina el paseo marítimo", "Cientos de personas participan con linternas frontales.", "La primera Lantern Run reunió a cientos de corredores en un circuito de cinco kilómetros. La organización espera repetirla."], ["Une course nocturne illumine le front de mer", "Des centaines de participants à la lampe frontale.", "La première Lantern Run a réuni des centaines de coureurs sur une boucle de cinq kilomètres. Les organisateurs espèrent la reconduire."]]].forEach((t,i)=>NEWS[i].push(...t));
+let lang='en';
+const COL={en:1,it:2,es:3,fr:4},LOC={en:'en-AU',it:'it-IT',es:'es-ES',fr:'fr-FR'};
+const $=id=>document.getElementById(id);
+const label=k=>k==='football'?UI[lang].foot:k==='other'?UI[lang].other:k==='basketball'?UI[lang].basket:SEC[k][0];
+function render(){
+  const u=UI[lang],h=location.hash.slice(1),m=h.match(/^story-(\d+)$/),n=m&&NEWS[m[1]]&&!HIDDEN.includes(NEWS[m[1]][0])?NEWS[m[1]]:null;
+  const sec=n?n[0]:(SEC[h]&&!HIDDEN.includes(h)?h:null),cur=sec||(h==='about'?'about':'home');
+  document.documentElement.lang=lang;document.title=u.title;
+  $('title').innerHTML=`<a href="#">${u.title}</a>`;$('aboutLink').textContent=u.about;
+  $('date').textContent=new Date().toLocaleDateString(LOC[lang],{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  $('nav').innerHTML=Object.keys(SEC).filter(k=>!HIDDEN.includes(k)).map(k=>`<a style="--c:${SEC[k][1]}" href="#${k}"${k===cur?' aria-current="page"':''}><span aria-hidden="true">${ICON[k]}</span> ${label(k)}</a>`).join('');
+  let out;
+  if(n){
+    const t=n[COL[lang]];
+    out=`<article class="narrow" style="--c:${SEC[sec][1]}"><p><a href="#${sec}">← ${u.back} ${label(sec)}</a></p><div class="art" aria-hidden="true"><span>${ICON[sec]}</span></div><h2>${t[0]}</h2><p class="note">${u.fake}</p>${t[1]?`<p><strong>${t[1]}</strong></p>`:''}${t[2]?t[2].split('\n\n').map(p=>`<p>${p}</p>`).join(''):''}
+${nextLink(+m[1],sec)}<section class="comments" id="comments"></section></article>`;
+  }else if(sec){
+    out='<div class="grid">'+NEWS.map((x,i)=>{if(x[0]!==sec)return'';const t=x[COL[lang]];return`<a class="card" style="--c:${SEC[sec][1]}" href="#story-${i}"><div class="art" aria-hidden="true"><span>${ICON[sec]}</span></div>${seen.includes(i)?'':`<span class="new">${MORE[lang][0]}</span>`}<h2>${t[0]}</h2>${t[1]?`<p>${t[1]}</p>`:''}<p class="note">${u.fake}</p></a>`}).join('')+'</div>';
+  }else if(cur==='about'){
+    out=`<section class="narrow"><h2>${u.about}</h2><p>${u.aboutText}</p></section>`;
+  }else out=`<div class="narrow intro">${INTRO[lang]}</div>`;
+  $('main').innerHTML=out;
+  drawTicker();
+  if(n){markSeen(+m[1]);replyTo=null;drawComments(+m[1])}
+}
+// Versione di prova: i commenti restano in memoria. parent = commento a cui si risponde.
+const CTX={en:['Reply','Cancel','Demo: comments are lost when you reload the page.','Fill in name and comment.'],it:['Rispondi','Annulla','Prova: i commenti si perdono ricaricando la pagina.','Scrivi nome e commento.'],es:['Responder','Cancelar','Prueba: los comentarios se pierden al recargar la página.','Escribe nombre y comentario.'],fr:['Répondre','Annuler','Démo : les commentaires disparaissent au rechargement.','Saisissez un nom et un commentaire.']};
+const ICON={football:'⚽',motogp:'🏍️',f1:'🏎️',basketball:'🏀',other:'✨'};
+// Sezioni nascoste: per riattivarle, toglile da questo elenco.
+const HIDDEN=['basketball','other'];
+const LATEST={en:'Latest',it:'Ultime',es:'Última hora',fr:'En direct'};
+let tickerLang='';
+function drawTicker(){
+  if(tickerLang===lang)return;tickerLang=lang;$('latest').textContent=LATEST[lang];
+  const row=copy=>NEWS.map((x,i)=>HIDDEN.includes(x[0])?'':`<a href="#story-${i}"${copy?' aria-hidden="true" tabindex="-1"':''}>${ICON[x[0]]} ${x[COL[lang]][0]}</a>`).join('');
+  $('ticker').innerHTML=row(false)+row(true);
+}
+const comments=[];const MORE={en:['To read','Next story'],it:['Da leggere','Prossima notizia'],es:['Por leer','Siguiente noticia'],fr:['À lire','Article suivant']};
+let seen=[];try{seen=JSON.parse(localStorage.getItem('seen'))||[]}catch(e){}
+function markSeen(i){if(!seen.includes(i))seen.push(i);try{localStorage.setItem('seen',JSON.stringify(seen))}catch(e){}}
+function nextLink(i,sec){const ids=NEWS.map((x,k)=>x[0]===sec?k:-1).filter(k=>k>=0),j=ids[(ids.indexOf(i)+1)%ids.length];return`<a class="next" href="#story-${j}">${MORE[lang][1]}: ${NEWS[j][COL[lang]][0]} →</a>`}
+addEventListener('scroll',()=>{const h=document.documentElement,max=h.scrollHeight-h.clientHeight;$('bar').style.width=(location.hash.startsWith('#story-')&&max>0?scrollY/max*100:0)+'%'});
+let replyTo=null,story=0,nextId=1;
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const form=()=>{const u=UI[lang];return`<form><label>${u.name}<input name="who" maxlength="40"></label><label>${u.text}<textarea name="msg" rows="3" maxlength="1000"></textarea></label><button class="send">${u.send}</button> <span class="note" aria-live="polite"></span></form>`};
+function thread(parent,depth){
+  const list=comments.filter(c=>c.story===story&&c.parent===parent).sort((a,b)=>parent===null?b.id-a.id:a.id-b.id);
+  return list.map(c=>`<div class="c"><p><strong>${esc(c.who)}</strong> <span class="note">${c.date.toLocaleString(LOC[lang],{dateStyle:'short',timeStyle:'short'})}</span></p><p class="msg">${esc(c.msg)}</p><button type="button" class="reply" data-id="${c.id}">${CTX[lang][replyTo===c.id?1:0]}</button>${replyTo===c.id?form():''}<div class="${depth<3?'kids':''}">${thread(c.id,depth+1)}</div></div>`).join('');
+}
+function drawComments(i){
+  story=i;const u=UI[lang],count=comments.filter(c=>c.story===i).length;
+  $('comments').innerHTML=`<h3>${u.comments} (${count})</h3><p class="note">${CTX[lang][2]}</p>${replyTo===null?form():''}${thread(null,0)||`<p class="note">${u.none}</p>`}`;
+}
+$('main').addEventListener('click',e=>{const b=e.target.closest('.reply');if(!b)return;const id=+b.dataset.id;replyTo=replyTo===id?null:id;drawComments(story)});
+$('main').addEventListener('submit',e=>{e.preventDefault();const f=e.target,who=f.elements.who.value.trim(),msg=f.elements.msg.value.trim();
+  if(!who||!msg){f.querySelector('span').textContent=CTX[lang][3];return}
+  comments.push({id:nextId++,story,parent:replyTo,who,msg,date:new Date()});replyTo=null;drawComments(story)});
+const menu=$('lang');
+menu.querySelector('div').onclick=e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;$('cur').innerHTML=b.innerHTML;menu.open=false;render()};
+document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu.open=false});
+addEventListener('hashchange',()=>{$('bar').style.width='0';render();scrollTo(0,0)});
+render();
+</script>
+</body>
+</html>
